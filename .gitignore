@@ -1,0 +1,9 @@
+# Configuración local
+.env
+
+# Credenciales
+secrets/*
+!secrets/dynu.netrc.example
+
+# Logs
+*.log
