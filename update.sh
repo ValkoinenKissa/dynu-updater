@@ -5,7 +5,7 @@ set -eu
 DOMAIN="${DYNU_HOSTNAME:?DYNU_HOSTNAME requerido}"
 INTERVAL="${UPDATE_INTERVAL:-300}"
 SECRET="/run/secrets/dynu_credentials"
-URL="https://api-ipv4.dynu.com/nic/update"
+URL="https://api.dynu.com/nic/update"
 
 log() {
     printf '[%s] %s\n' "$(date -u '+%Y-%m-%d %H:%M:%S UTC')" "$1"
@@ -47,10 +47,7 @@ while true; do
         --netrc-file "$SECRET" \
         --connect-timeout 10 \
         --max-time 30 \
-        --get \
-        --data-urlencode "hostname=$DOMAIN" \
-        --data-urlencode "myipv6=no" \
-        "$URL"); then
+        "$URL?hostname=$DOMAIN&myipv6=no"); then
 
         case "$RESPONSE" in
 
@@ -80,7 +77,7 @@ while true; do
                 ;;
 
             *)
-                log "ERROR: Respuesta inesperada"
+                log "ERROR: Respuesta inesperada de Dynu: [$RESPONSE]"
                 DELAY=600
                 ;;
 
