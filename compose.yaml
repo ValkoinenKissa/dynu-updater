@@ -1,0 +1,43 @@
+services:
+
+  dynu-updater:
+
+    build: .
+
+    image: local/dynu-updater:1.0.0
+
+    container_name: dynu-updater
+
+    restart: unless-stopped
+
+    init: true
+
+    user: "${PUID}:${PGID}"
+
+    environment:
+      DYNU_HOSTNAME: "${DYNU_HOSTNAME:?No configured domain}"
+      UPDATE_INTERVAL: "${UPDATE_INTERVAL:-300}"
+
+    secrets:
+      - dynu_credentials
+
+    read_only: true
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    mem_limit: 64m
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+secrets:
+
+  dynu_credentials:
+    file: ./secrets/dynu.netrc

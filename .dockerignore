@@ -1,0 +1,6 @@
+# Exclude all files by default
+*
+
+# Allow only build dependencies
+!Dockerfile
+!update.sh
