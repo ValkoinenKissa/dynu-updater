@@ -16,20 +16,20 @@ case "$INTERVAL" in
 esac
 
 if [ "$INTERVAL" -lt 300 ]; then
-    log "ERROR: Intervalo minimo de 300 segundos"
+    log "ERROR: Minimum interval of 300 seconds"
     exit 1
 fi
 
 if [ ! -r "$SECRET" ]; then
-    log "ERROR: Secreto no legible"
+    log "ERROR: Unreadable secret"
     exit 1
 fi
 
 trap 'exit 0' TERM INT
 
-log "Dynu Updater iniciado"
-log "Dominio: $DOMAIN"
-log "Intervalo: ${INTERVAL}s"
+log "Dynu Updater running"
+log "Domain: $DOMAIN"
+log "Interval: ${INTERVAL}s"
 
 while true; do
 
@@ -52,32 +52,32 @@ while true; do
         case "$RESPONSE" in
 
             good|good\ *)
-                log "OK: IP actualizada ($RESPONSE)"
+                log "OK: Updated IP address ($RESPONSE)"
                 STATUS=0
                 ;;
 
             nochg|nochg\ *)
-                log "OK: IP sin cambios ($RESPONSE)"
+                log "OK: IP address without changes ($RESPONSE)"
                 STATUS=0
                 ;;
 
             911*)
-                log "AVISO: Dynu en mantenimiento"
+                log "NOTICE: Dynu is under maintenance"
                 DELAY=600
                 ;;
 
             badauth*|nohost*|abuse*|notfqdn*)
-                log "ERROR: Credenciales, dominio o bloqueo"
+                log "ERROR: Credentials, domain or abuse block"
                 DELAY=3600
                 ;;
 
             servererror*|dnserr*)
-                log "ERROR: Fallo temporal de Dynu"
+                log "ERROR: Temporary Dynu failure"
                 DELAY=600
                 ;;
 
             *)
-                log "ERROR: Respuesta inesperada de Dynu: [$RESPONSE]"
+                log "ERROR: Unexpected response from Dynu: [$RESPONSE]"
                 DELAY=600
                 ;;
 
@@ -85,7 +85,7 @@ while true; do
 
     else
 
-        log "ERROR: Fallo de comunicacion HTTPS"
+        log "ERROR: HTTPS communication error"
         DELAY=600
 
     fi
@@ -98,7 +98,7 @@ while true; do
         DELAY="$INTERVAL"
     fi
 
-    log "Proxima comprobacion en ${DELAY}s"
+    log "Next check in: ${DELAY}s"
 
     sleep "$DELAY" &
     wait "$!"
