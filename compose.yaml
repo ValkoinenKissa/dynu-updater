@@ -2,9 +2,7 @@ services:
 
   dynu-updater:
 
-    build: .
-
-    image: local/dynu-updater:1.0.0
+    image: docker.io/valkoinenkissa/dynu-updater:latest
 
     container_name: dynu-updater
 
